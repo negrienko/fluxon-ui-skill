@@ -24,3 +24,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
+          # .gitleaks.toml uses the allowlist format of this version.
+          GITLEAKS_VERSION: "8.30.0"
