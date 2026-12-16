@@ -1,0 +1,16 @@
+# Gitleaks configuration. It uses all default rules and adds one exception.
+title = "fluxon-ui-skill"
+
+[extend]
+useDefault = true
+
+# A Fluxon popover example uses the public test key from the Stripe
+# documentation as a sample value. The full key is not written here, because
+# GitHub push protection refuses a push that contains it.
+[[allowlists]]
+description = "Stripe documentation test key in the Fluxon popover example"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^sk_test_4eC39[A-Za-z0-9]+$''']
+paths = ['''(^|/)components(__|/)popover\.md$''']

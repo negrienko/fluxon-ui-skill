@@ -1,0 +1,48 @@
+{
+  "skill_name": "fluxon-ui",
+  "evals": [
+    {
+      "id": 1,
+      "name": "customers-list-page",
+      "prompt": "my phoenix 1.8 app (MyApp) already has fluxon installed and `use Fluxon` in html_helpers. build me a LiveView MyAppWeb.CustomerLive.Index for a customers list: search box, status filter, a table with name / email / status / total spent, a row menu with edit and delete, delete must ask for confirmation, and an empty state when there are no customers. the context is MyApp.Customers (list_customers/1, delete_customer/1). write the full module.",
+      "expected_output": "One LiveView module that uses the Fluxon table, select, input, dropdown, modal and badge components with their real API and semantic color tokens.",
+      "files": [],
+      "assertions": [
+        "Table uses the Fluxon structure: <.table_head> with <:col> and <.table_row> with <:cell>",
+        "Table does not use the CoreComponents form (rows={...} or <:col :let>)",
+        "Confirmation uses a Fluxon <.modal> with an id and Fluxon.open_dialog / close_dialog",
+        "Row menu uses <.dropdown> with <.dropdown_button> or <.dropdown_link> items",
+        "Status filter uses <.select> with options={...}",
+        "Search uses <.input> (not a raw <input>)",
+        "Status column uses <.badge> with a semantic color",
+        "Icons inside components carry class=\"icon\"",
+        "Markup uses semantic tokens (text-foreground*, bg-surface, border-base, ...)",
+        "Markup has no literal gray, zinc, slate or white color classes",
+        "Only attribute values that exist: no color=\"red\", kind=, or variant=\"primary\"",
+        "Delete result is shown with a Fluxon toast (put_toast or send_toast)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "install-and-app-shell",
+      "prompt": "I just generated a fresh Phoenix 1.8 app called shop (mix phx.new shop) and bought a Fluxon UI license. Add Fluxon to the project: tell me exactly which files to change and how. Then write the app layout (Layouts.app) with a sidebar navigation (Dashboard, Orders, Products, Customers, Settings), a mobile navigation, and notifications for flash messages.",
+      "expected_output": "Exact install steps (private Hex repo, dep, use Fluxon, app.css, app.js, CoreComponents conflicts) and a layout that uses navlist, sheet and toaster.",
+      "files": [],
+      "assertions": [
+        "Adds the private Hex repo: mix hex.repo add fluxon https://repo.fluxonui.com with fingerprint and auth key",
+        "Dependency uses the private repo: {:fluxon, ..., repo: :fluxon}",
+        "Adds use Fluxon to html_helpers in shop_web.ex",
+        "app.css adds the Fluxon source and the theme import",
+        "app.js adds the Fluxon hooks and FluxonDOM.onBeforeElUpdated",
+        "Handles the CoreComponents name conflicts (button, error, input, table)",
+        "Layout renders <.toaster flash={@flash} />",
+        "Removes or replaces <.flash_group>",
+        "Sidebar uses <.navlist> and <.navlink>",
+        "Mobile navigation uses <.sheet> with an id and Fluxon.open_dialog",
+        "Layout uses semantic tokens and no literal gray or white classes",
+        "Mentions DaisyUI or the body background, or the @tailwindcss/forms plugin (Phoenix 1.8 specifics)",
+        "Does not put a license key value into a committed file (uses an environment variable)"
+      ]
+    }
+  ]
+}
