@@ -1,0 +1,8 @@
+{
+  "name": "fluxon-ui",
+  "version": "1.0.3",
+  "description": "Install Fluxon UI and build Phoenix LiveView interfaces with its components. Includes a snapshot of the official Fluxon v3 documentation.",
+  "author": { "name": "negrienko", "url": "https://github.com/negrienko" },
+  "repository": "https://github.com/negrienko/fluxon-ui-skill",
+  "keywords": ["elixir", "phoenix", "liveview", "fluxon", "ui", "tailwind", "components"]
+}
