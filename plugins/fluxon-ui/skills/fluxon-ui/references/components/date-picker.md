@@ -1,6 +1,6 @@
 # Fluxon.Components.DatePicker
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.date_picker>`, `<.date_range_picker>`, `<.date_time_picker>`.
 
@@ -595,6 +595,17 @@ The `locale` attribute translates the component's own text (month names, weekday
 />
 ```
 
+#### Animation
+
+The calendar fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.date_picker name="date" class="duration-0" />
+<.date_picker name="date" class="origin-top-left data-closed:scale-95" />
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Constraining the Field Width
 
 By default, the field fills the width of its container. To narrow only the field while keeping the label, description, and help text at their natural width, apply a width utility to any ancestor that targets `[data-part=field-root]`:
@@ -672,6 +683,7 @@ Use this component when the field needs a compact, dropdown-driven date input. I
     - `"xl"` - 44px tall. Use for hero sections and prominent forms.
   Defaults to `"md"`. Must be one of `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`.
 - `class` (`:any`) - Additional CSS classes applied to the calendar dropdown panel (the floating wrapper that contains the calendar grid, presets, time picker, and confirmation buttons). Merged with the default styles.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `granularity` (`:string`) - Controls the selection precision and the layout of the calendar grid. Selected values are normalized to the start of the period.
     - `"day"` - 7-column grid showing individual days. Navigates by month. Best for appointment dates and deadlines.
@@ -821,6 +833,7 @@ Use this component for booking flows, reservation periods, reporting windows, or
     - `"xl"` - 44px tall. Use for hero sections and prominent forms.
   Defaults to `"md"`. Must be one of `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`.
 - `class` (`:any`) - Additional CSS classes applied to the calendar dropdown panel (the floating wrapper that contains the calendar grid, presets, time picker, and confirmation buttons). Merged with the default styles.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `granularity` (`:string`) - Controls the selection precision and the layout of the calendar grid. Selected values are normalized to the start of the period.
     - `"day"` - 7-column grid showing individual days. Navigates by month. Best for appointment dates and deadlines.
@@ -972,6 +985,7 @@ Use this component when the field needs both a date and a time, such as appointm
     - `"xl"` - 44px tall. Use for hero sections and prominent forms.
   Defaults to `"md"`. Must be one of `"xs"`, `"sm"`, `"md"`, `"lg"`, or `"xl"`.
 - `class` (`:any`) - Additional CSS classes applied to the calendar dropdown panel (the floating wrapper that contains the calendar grid, presets, time picker, and confirmation buttons). Merged with the default styles.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `granularity` (`:string`) - Controls the selection precision and the layout of the calendar grid. Selected values are normalized to the start of the period.
     - `"day"` - 7-column grid showing individual days. Navigates by month. Best for appointment dates and deadlines.

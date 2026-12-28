@@ -1,6 +1,6 @@
 # Fluxon.Components.Badge
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.badge>`.
 
@@ -151,6 +151,35 @@ Icons inside a badge must carry the `icon` class for the badge's size and alignm
 </.badge>
 ```
 
+#### Long Labels
+
+A badge is as wide as its label. Add `truncate` and a width limit, and a label that doesn't fit ends in "…":
+
+```heex
+<.badge class="max-w-32 truncate">Waiting for approval from finance</.badge>
+<.badge class="max-w-full truncate">Waiting for approval from finance</.badge>
+```
+
+In a flex row, `truncate` alone lets the badge shrink to the space that's left:
+
+```heex
+<div class="flex items-center gap-2">
+  <span class="shrink-0">Invoice 1042</span>
+  <.badge class="truncate">Waiting for approval from finance</.badge>
+</div>
+```
+
+Next to an icon, or anything else, put `truncate` on the label instead, so only the text is cut:
+
+```heex
+<.badge class="max-w-32">
+  <.icon name="hero-clock" class="icon" />
+  <span class="truncate">Waiting for approval from finance</span>
+</.badge>
+```
+
+Screen readers still read the whole label. Add a `title`, or a [`Fluxon.Components.Tooltip`](Fluxon.Components.Tooltip.html), for people who need to see the rest of it.
+
 #### Custom Classes and Attributes
 
 The `class` attribute is merged with the variant, color, and size styles, so utilities you pass through override defaults where they conflict. Any other HTML attribute is forwarded to the underlying `<span>` through the `:rest` global, which makes badges easy to wire up to LiveView events:
@@ -272,7 +301,7 @@ Custom classes passed through `class` are merged with the variant, color, and si
 
 #### Attributes
 
-- `class` (`:any`) - Additional CSS classes merged with the badge's base, variant, color, and size styles. Use this to add cursor styles when the badge is clickable, to widen the badge, or to override a specific token while keeping the rest of the theme intact.
+- `class` (`:any`) - Additional CSS classes merged with the badge's base, variant, color, and size styles. Use this to add cursor styles when the badge is clickable, to widen the badge, or to override a specific token while keeping the rest of the theme intact. `truncate` ends a label that doesn't fit in "…", see Long Labels.
   Defaults to `nil`.
 - `color` (`:string`) - The semantic color of the badge. Sets the foreground, background, and border tokens together as a coordinated palette for the chosen `variant`.
     - `primary`: branded or featured content (featured, new, promoted).
@@ -408,6 +437,24 @@ Place the icon before or after the label, or drop the label for compact markers.
 </.badge>
 <.badge variant="solid" color="danger" aria-label="3 unread">
   3
+</.badge>
+```
+
+#### Long labels
+
+Add `truncate` and a label that doesn't fit ends in an ellipsis. Set a width limit, or leave it out in a flex row and the badge takes the space that's left. Next to an icon, put `truncate` on the label.
+
+```heex
+<.badge class="max-w-40 truncate">Waiting for approval from finance</.badge>
+
+<div class="flex items-center gap-2">
+  <span class="whitespace-nowrap">Invoice 1042</span>
+  <.badge color="warning" class="truncate">Waiting for approval from finance</.badge>
+</div>
+
+<.badge color="info" class="max-w-40">
+  <.icon name="hero-clock" class="icon" />
+  <span class="truncate">Waiting for approval from finance</span>
 </.badge>
 ```
 

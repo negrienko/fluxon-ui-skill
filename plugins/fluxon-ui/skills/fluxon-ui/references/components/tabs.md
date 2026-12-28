@@ -1,6 +1,6 @@
 # Fluxon.Components.Tabs
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.tabs>`, `<.tabs_list>`, `<.tabs_panel>`.
 

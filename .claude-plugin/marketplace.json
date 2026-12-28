@@ -3,7 +3,7 @@
   "owner": { "name": "negrienko", "url": "https://github.com/negrienko" },
   "metadata": {
     "description": "Skills for Fluxon UI, the component library for Phoenix LiveView",
-    "version": "1.0.3"
+    "version": "1.0.4"
   },
   "plugins": [
     {

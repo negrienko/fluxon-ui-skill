@@ -1,6 +1,6 @@
 # Fluxon.Components.Popover
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.popover>`.
 
@@ -406,6 +406,17 @@ Pass a `class` to the popover to override width, padding, or surface color on th
 
 The panel ships with fixed positioning, padding, rounded corners, a shadow, and a border drawn from Fluxon's surface tokens, so passing a single `class` is usually enough to fit a popover into a custom layout.
 
+#### Animation
+
+The popover fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.popover class="duration-0">...</.popover>
+<.popover class="origin-top data-closed:scale-90">...</.popover>
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 
 #### Component reference
 
@@ -422,6 +433,7 @@ Use a popover when the panel needs to hold rich, focusable, or interactive conte
 - `target` (`:string`) - CSS selector pointing at an external element to use as the positioning anchor. When set, the popover positions itself relative to that element instead of its inner block, hover and focus interactions are disabled, and the panel becomes programmatic-only: opened and closed exclusively through [`Fluxon.open_popover/1`](Fluxon.html#open_popover/1) and [`Fluxon.close_popover/1`](Fluxon.html#close_popover/1). Use for multi-step flows that share a single trigger, or for popovers anchored to a layout element while the trigger lives elsewhere on the page. The selector is resolved on mount, so the target element must already be in the DOM at that point.
   Defaults to `nil`.
 - `class` (`:any`) - Additional CSS classes merged onto the floating panel. Stacked on top of the base padding, rounded corners, shadow, border, and surface background, so utilities passed here win. Use this to cap the panel width (`w-64`, `max-w-xs`), tighten padding (`p-2`), or swap the surface color for a contextual variant.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `open_on_hover` (`:boolean`) - Opens the popover on `mouseenter` of the trigger and closes it shortly after `mouseleave`. The panel stays open while the cursor is over it, so links and buttons inside remain reachable. Suppressed automatically on touch devices, where hover does not exist as a reliable signal; click mode takes over there. Best for information bubbles and link previews where the user does not need to commit a click to see the content.
   Defaults to `false`.

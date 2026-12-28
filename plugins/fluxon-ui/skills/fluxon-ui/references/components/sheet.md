@@ -1,6 +1,6 @@
 # Fluxon.Components.Sheet
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.sheet>`.
 
@@ -58,6 +58,19 @@ When a sheet opens, focus moves onto the panel itself rather than the first cont
 ```
 
 While the sheet is open, Tab and Shift+Tab cycle only through the controls inside it. Closing the sheet returns focus to whatever was focused before it opened.
+
+##### Accessible name
+
+When a sheet opens, a screen reader announces it by name. Point `aria-labelledby` at the heading so people know what opened:
+
+```heex
+<.sheet id="filters" aria-labelledby="filters-title">
+  <h3 id="filters-title" class="text-lg font-semibold">Filters</h3>
+  <!-- filter content -->
+</.sheet>
+```
+
+Without a visible heading, write the name in `aria-label`. A sheet with neither is announced as just "dialog".
 
 #### Placement
 
@@ -254,6 +267,18 @@ Sheets share their stacking system with modals: opening a second dialog (sheet o
 </.modal>
 ```
 
+#### Animation
+
+The sheet slides in from its edge. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.sheet id="cart" class="duration-300 data-closed:duration-150">...</.sheet>
+<.sheet id="help" class="duration-0">...</.sheet>
+<.sheet id="filters" class="data-closed:translate-x-0 data-closed:opacity-0">...</.sheet>
+```
+
+The first one closes faster than it opens, and the last one fades in place instead of sliding. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Examples
 
 ##### Filter panel with apply and reset
@@ -403,6 +428,7 @@ Open and close a sheet from the client with [`Fluxon.open_dialog/1`](Fluxon.html
 - `on_open` ([`Phoenix.LiveView.JS`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.LiveView.JS.html)) - [`Phoenix.LiveView.JS`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.LiveView.JS.html) commands to run after the sheet has finished opening and its slide-in animation completes. Fires for every open path: the client helpers, a server-pushed open, and a bound `open` assign flipping to `true`. Useful for lazily loading content, focusing a custom control, or pushing an analytics event.
   Defaults to `%Phoenix.LiveView.JS{ops: []}`.
 - `class` (`:any`) - Extra classes merged onto the sheet's content container. The most common use is sizing: `class="w-80"` or `class="w-96"` for left or right sheets, and `class="h-72"` or `class="h-auto"` for top or bottom sheets. Also useful for adding rounded corners on edge-anchored sheets (`rounded-t-xl` on a bottom sheet) or laying out fixed headers and footers (`flex flex-col`).
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `close_on_esc` (`:boolean`) - Controls whether pressing Escape closes the sheet. Defaults to `true`. Set to `false` for full-screen experiences where Escape might conflict with nested controls (for example, a sheet hosting a code editor or video player). Ignored when `prevent_closing` is `true`.
   Defaults to `true`.
@@ -420,6 +446,10 @@ Open and close a sheet from the client with [`Fluxon.open_dialog/1`](Fluxon.html
     - `top`: Slides down from the top edge, full-width. Use for notifications, command palettes, or search overlays.
     - `bottom`: Slides up from the bottom edge, full-width. Use for mobile-style action sheets, picker dialogs, and confirmation panels.
   Defaults to `"left"`. Must be one of `"left"`, `"right"`, `"top"`, or `"bottom"`.
+- `aria-labelledby` (`:string`) - The id of the element that names the sheet, usually its heading. Screen readers read that name when the sheet opens.
+  Defaults to `nil`.
+- `aria-label` (`:string`) - The sheet's name for screen readers. Use it when no visible text names the sheet, and `aria-labelledby` when a heading does.
+  Defaults to `nil`.
 
 #### Slots
 
@@ -433,11 +463,13 @@ Slide-in panel anchored to any edge of the viewport, for filters, navigation, an
 
 #### Basic
 
+Point `aria-labelledby` at the heading, so screen readers announce the sheet by its title.
+
 ```heex
 <.button phx-click={Fluxon.open_dialog("basic-sheet")}>Open sheet</.button>
 
-<.sheet id="basic-sheet" placement="right" class="w-96">
-  <h3 class="text-lg font-semibold">Sheet title</h3>
+<.sheet id="basic-sheet" aria-labelledby="basic-sheet-title" placement="right" class="w-96">
+  <h3 id="basic-sheet-title" class="text-lg font-semibold">Sheet title</h3>
   <p class="text-sm text-foreground-soft mt-2">
     Use this space for supplementary content that benefits from edge anchoring.
   </p>
@@ -503,6 +535,20 @@ Use `class` to set the perpendicular dimension. Tailwind sizing utilities like `
 
 <.sheet id="backdrop-subtle" placement="right" class="w-96" backdrop_class="bg-black/10">
   Subtle dim
+</.sheet>
+```
+
+#### Animation
+
+A sheet slides in from its edge. Change the speed with `duration-*` and the effect with `data-closed:*`, which is how it looks while closed. What you write after `data-closed:` also sets the speed of closing.
+
+```heex
+<.sheet id="fade" class="data-closed:translate-x-0 data-closed:opacity-0">
+  Fades in place
+</.sheet>
+
+<.sheet id="slow-open" class="duration-500 data-closed:duration-150">
+  Opens slowly, closes fast
 </.sheet>
 ```
 

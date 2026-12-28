@@ -1,6 +1,6 @@
 # Fluxon.Components.ScrollArea
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.scroll_area>`.
 
@@ -113,6 +113,8 @@ The component also writes a few CSS custom properties so you can build mask grad
 | --- | --- | --- |
 | `--scroll-area-thumb-height` / `--scroll-area-thumb-width` | scrollbar | Pixel size of the corresponding thumb after the latest measurement. |
 | `--scroll-area-overflow-y-start` / `-end`, `--scroll-area-overflow-x-start` / `-end` | viewport | Pixels scrolled away from the matching edge. Pair with `mask-image` for progressive edge fades. |
+
+The overflow variables change on every scroll frame, so they stop at the viewport: content inside the scroll area does not see them, which keeps scrolling smooth however much it holds. To read one from the content, let it through with `content_class`, such as `content_class="[--scroll-area-overflow-y-start:inherit]"`. Every element inside is then restyled while scrolling, so do this only when the content is small.
 
 The internal scrollbar tracks and thumbs are styled with the same `bg-base`, `bg-foreground-*`, and rounded-corner tokens used elsewhere in the library. Separate class hooks let you override the look on a single instance:
 
