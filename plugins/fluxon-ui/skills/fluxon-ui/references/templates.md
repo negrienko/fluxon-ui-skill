@@ -1,6 +1,6 @@
 # Fluxon templates catalog
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 The template source is licensed content. This file lists what exists and where to copy it from.
 

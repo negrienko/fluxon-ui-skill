@@ -1,6 +1,6 @@
 # Fluxon.Components.Textarea
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.textarea>`.
 
@@ -114,6 +114,10 @@ When you don't have a changeset, pass `name`, optionally `value`, and any error 
 ###### Picking the Binding Mode
 
 Use `field` for changeset-backed forms (CRUD, validation, nested data). Use `name` for one-off fields without a changeset (feedback widgets, ad-hoc comment boxes, controls whose value is held in socket assigns).
+
+###### Form resets
+
+In a LiveView, a native form reset can put back the text from the first render, even after your server saved a newer one. This happens with any `<textarea>`: LiveView doesn't update what a reset goes back to while the user is typing in it. Don't count on a reset to bring back saved text.
 
 #### States
 

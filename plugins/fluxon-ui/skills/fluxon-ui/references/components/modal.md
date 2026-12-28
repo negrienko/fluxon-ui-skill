@@ -1,6 +1,6 @@
 # Fluxon.Components.Modal
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.modal>`.
 
@@ -160,10 +160,6 @@ The `placement` attribute positions the modal within the viewport. The default, 
 </.modal>
 ```
 
-###### Placement is set at mount
-
-The animation keyframes are picked once when the modal is initialized based on the rendered `placement`. Changing the assign dynamically after mount is not a supported scenario; render distinct modals if you need different placements.
-
 #### Sizing and Scrolling
 
 By default, the modal sizes itself to fit its content and the wrapper scrolls when the content exceeds the viewport height. For larger or more structured layouts, set an explicit width through `class` and let an inner section own the scroll:
@@ -242,6 +238,19 @@ While the modal is open, focus stays trapped inside it. `Tab` moves focus to the
 
 In a stack of open modals, only the foreground modal traps focus and responds to the keyboard. Background modals release the trap until they return to the foreground.
 
+#### Accessible Name
+
+When a modal opens, a screen reader announces it by name. Point `aria-labelledby` at the heading so people know what opened:
+
+```heex
+<.modal id="edit-user" aria-labelledby="edit-user-title">
+  <h2 id="edit-user-title" class="text-lg font-semibold">Edit user</h2>
+  <!-- form fields -->
+</.modal>
+```
+
+Without a visible heading, write the name in `aria-label`. A modal with neither is announced as just "dialog".
+
 #### Forms
 
 Forms inside a modal work exactly like any other LiveView form. A common pattern is to close the modal from the success branch of the submit handler:
@@ -276,6 +285,18 @@ def handle_event("save_user", %{"user" => params}, socket) do
   end
 end
 ```
+
+#### Animation
+
+The modal fades in and grows a little. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.modal id="search" class="duration-75">...</.modal>
+<.modal id="palette" class="duration-0">...</.modal>
+<.modal id="notice" class="data-closed:scale-100 data-closed:translate-y-8">...</.modal>
+```
+
+The last one slides up instead of growing. See the [Animation guide](animation.html) for easing and more effects.
 
 #### Examples
 
@@ -425,6 +446,7 @@ Use this component for focused interactions that should pause the surrounding pa
   Defaults to `%Phoenix.LiveView.JS{ops: []}`.
 - `on_open` ([`Phoenix.LiveView.JS`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.LiveView.JS.html)) - [`Phoenix.LiveView.JS`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.LiveView.JS.html) commands to run after the modal finishes its enter animation. Defaults to `%Phoenix.LiveView.JS{ops: []}`.
 - `class` (`:any`) - Additional classes merged onto the inner content container. Use this to set the modal's width or max-width (for example `w-[480px]`), tweak padding, round only certain corners for edge-anchored placements, or override surface colors.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `close_on_esc` (`:boolean`) - Determines whether pressing the Escape key dismisses the modal. Set to `false` when the modal hosts a flow that must be completed before the user moves on, while still allowing programmatic dismissals from the server or from explicit in-content buttons. Defaults to `true`.
   Defaults to `true`.
@@ -443,8 +465,11 @@ Use this component for focused interactions that should pause the surrounding pa
     - `left`: Anchored near the left edge with vertical centering. A compact side panel with breathing room around it.
     - `right`: Anchored near the right edge with vertical centering. Mirror of `left`.
   For edge-to-edge full-height drawers or full-width banners, use [`Fluxon.Components.Sheet`](Fluxon.Components.Sheet.html) instead.
-  The selected placement is read once at mount; changing it dynamically after mount is not supported.
   Defaults to `"center"`. Must be one of `"center"`, `"top"`, `"bottom"`, `"left"`, or `"right"`.
+- `aria-labelledby` (`:string`) - The id of the element that names the modal, usually its heading. Screen readers read that name when the modal opens.
+  Defaults to `nil`.
+- `aria-label` (`:string`) - The modal's name for screen readers. Use it when no visible text names the modal, and `aria-labelledby` when a heading does.
+  Defaults to `nil`.
 
 #### Slots
 
@@ -458,15 +483,21 @@ Overlay dialog for focused interactions, with size, placement, and backdrop vari
 
 #### Basic
 
+Point `aria-labelledby` at the heading, so screen readers announce the modal by its title.
+
 ```heex
 <.button phx-click={Fluxon.open_dialog("reset-password")}>
   Reset password
 </.button>
 
-<.modal id="reset-password" class="w-full max-w-[350px] flex flex-col gap-5 p-8">
+<.modal
+  id="reset-password"
+  aria-labelledby="reset-password-title"
+  class="w-full max-w-[350px] flex flex-col gap-5 p-8"
+>
   <div class="flex flex-col items-center text-center">
     <.icon name="hero-lock-closed" class="size-6 text-foreground-soft" />
-    <h3 class="font-medium text-lg mt-3">Reset password</h3>
+    <h3 id="reset-password-title" class="font-medium text-lg mt-3">Reset password</h3>
     <p class="text-sm text-foreground-softer">Enter your email to reset your password.</p>
   </div>
 
@@ -594,6 +625,31 @@ Override the overlay with `backdrop_class`: blur, blackout, or a tinted color.
     </p>
   </.modal>
 </div>
+```
+
+#### Animation
+
+Set the speed with `duration-*`, the easing with `ease-*`, and the effect with `data-closed:*`, which is how the modal looks while closed. `duration-0` turns it off. The same classes work on sheets, popovers, tooltips, dropdowns, and the panels of selects and date pickers.
+
+```heex
+<.modal id="slide-up" class="data-closed:scale-100 data-closed:translate-y-8">
+  Slides up
+</.modal>
+
+<.modal id="focus" class="duration-300 data-closed:blur-md">
+  Comes into focus
+</.modal>
+
+<.modal
+  id="spring"
+  class="duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] data-closed:scale-75"
+>
+  Springs open
+</.modal>
+
+<.modal id="instant" class="duration-0">
+  No animation
+</.modal>
 ```
 
 #### Scrollable layout

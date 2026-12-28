@@ -1,6 +1,6 @@
 # Fluxon.Components.Autocomplete
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.autocomplete>`.
 
@@ -391,6 +391,17 @@ Pass a list of strings to `errors` to render validation messages below the field
 />
 ```
 
+#### Animation
+
+The list fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.autocomplete name="user" options={@users} class="duration-0" />
+<.autocomplete name="user" options={@users} class="origin-top data-closed:scale-95" />
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Constraining the Field Width
 
 By default the field fills its container. To narrow only the input while leaving the label, description, and help text at their natural width, target `[data-part=field-root]` from any ancestor:
@@ -546,6 +557,7 @@ Use this component when users need to pick one option from a list that is too la
 - `field` ([`Phoenix.HTML.FormField`](https://hexdocs.pm/phoenix_html/4.3.0/Phoenix.HTML.FormField.html)) - Phoenix form field to bind to. When set, `name`, `value`, `id`, and `errors` are populated from the form, and validation messages are surfaced via [`Phoenix.Component.used_input?/1`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.Component.html#used_input?/1).
 - `class` (`:any`) - Extra CSS classes applied to the input wrapper (`label[data-part=field]`) and the listbox container. Use it to tweak spacing, borders, or layout without restyling internals.
   A `max-h-*` class overrides the listbox's default height cap (`max-h-72`), and `max-h-none` lets the panel use all the space on whichever side it opens; either way it still shrinks when the viewport is short. Note that the class also lands on the input wrapper, so prefer height caps large enough to be irrelevant to a single-line field. Width classes affect the field only: the listbox always sizes to its content, at least as wide as the field.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `label` (`:string`) - Text rendered above the input via [`Fluxon.Components.Form.label/1`](Fluxon.Components.Form.html#label/1). Also used as the `aria-label` on the underlying combobox input.
   Defaults to `nil`.

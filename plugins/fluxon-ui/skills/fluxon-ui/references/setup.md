@@ -1,6 +1,6 @@
 # Fluxon setup
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 **Contents**
 
@@ -41,7 +41,7 @@ Phoenix v1.7 or later LiveView v1.0 or later Tailwind CSS v4 or later
   Once the repository is added, add Fluxon to your project dependencies:
 
   ```elixir
-  {:fluxon, "~> 3.5.1", repo: :fluxon}
+  {:fluxon, "~> 3.6.0", repo: :fluxon}
   ```
 
   Run `mix deps.get` to install the package.
@@ -270,6 +270,21 @@ Fluxon components render no inline `style` attributes and no inline event handle
 
 Two components carry a per-instance number for CSS to use: the slider's positions and an autogrowing textarea's `max_rows`. They arrive as data attributes, which CSS reads with `attr()` in browsers that support it (Chrome, Edge and Firefox) and the component's JavaScript sets everywhere else. In Safari this means a slider places its thumbs, and an autogrowing textarea that starts out longer than `max_rows` takes its height limit, once JavaScript has loaded.
 
+#### Button Cursor
+
+Buttons show the arrow cursor and links show the hand, like in Tailwind CSS v4. If you'd rather have the hand on every button, add this to your `app.css`:
+
+```css
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
+
+The [Button docs](Fluxon.Components.Button.html#module-cursor) explain what it covers and how to change a single button.
+
 #### Error Translation
 
 Fluxon UI provides built-in support for translating validation error messages. All form components automatically handle translation of Phoenix validation errors when configured.
@@ -280,11 +295,11 @@ See the [Gettext guide](gettext.html) for detailed setup instructions and exampl
 
 Source: https://docs.fluxonui.com/gettext.html
 
-Fluxon UI supports translating Phoenix validation error messages. You can configure a translation function to handle validation errors from form components using Gettext or custom translation logic.
+Fluxon UI can translate two kinds of text: the validation errors shown by form components, and the few texts the components bring themselves, like "Loading...". Both go through one translation function that you configure, using Gettext or your own logic.
 
 #### Configuration
 
-To enable error translation, configure a translation function in your application config:
+To enable translation, configure a translation function in your application config:
 
 ```elixir
 # config/config.exs
@@ -316,6 +331,48 @@ config :fluxon, :translate_function, &MyAppWeb.CoreComponents.translate_error/1
 ```
 
 That's it! All Fluxon form components will automatically use your configured translation function to translate validation error messages.
+
+#### Component texts
+
+Some components bring short texts of their own. Most are names that only screen readers read, like the one on a modal's close button. They are in English until you translate them, and they go through the same function as the errors.
+
+| Text | Where |
+| --- | --- |
+| `Loading...` | Select, Autocomplete and Tags input, while a search runs |
+| `Error occurred while searching. Please try again.` | The same three, when a search fails |
+| `Clear selection` | The clear button of Select, Autocomplete and Tags input |
+| `Clear input` | The clear button of Input |
+| `Remove %{label}` | The remove button of each tag in Tags input |
+| `List of options` | The list of Autocomplete |
+| `Close modal` | The close button of Modal |
+| `Close sheet` | The close button of Sheet |
+| `Close notification` | The close button of a toast |
+| `Notifications` | The area where toasts appear |
+| `close` | The close button of Alert |
+| `Tabs` | The list of tabs |
+
+With the function above, add them to the `errors` domain of each language:
+
+```
+# priv/gettext/es/LC_MESSAGES/errors.po
+msgid "Loading..."
+msgstr "Cargando..."
+
+msgid "Close modal"
+msgstr "Cerrar ventana"
+
+msgid "Remove %{label}"
+msgstr "Quitar %{label}"
+```
+
+`mix gettext.extract` doesn't find these texts, since they aren't in your code. Add them to `priv/gettext/errors.pot` as well, so `mix gettext.merge` keeps them.
+
+Your function always receives a `{message, bindings}` tuple, the same shape as a validation error. A text without a translation stays in English. If you wrote your own function, make sure it returns the messages it doesn't know as they are.
+
+Two groups of texts work differently:
+
+- Placeholders and empty messages, like `search_input_placeholder` and `no_results_text`, are attributes. Pass them already translated.
+- Date picker, Calendar and Number input come with their own translations. Set their `locale` attribute.
 
 ## Deploying to Fly.io
 

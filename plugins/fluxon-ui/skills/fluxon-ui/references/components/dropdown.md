@@ -1,6 +1,6 @@
 # Fluxon.Components.Dropdown
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.dropdown>`, `<.dropdown_button>`, `<.dropdown_checkbox>`, `<.dropdown_checkbox_group>`, `<.dropdown_custom>`, `<.dropdown_header>`, `<.dropdown_link>`, `<.dropdown_radio>`, `<.dropdown_radio_group>`, `<.dropdown_separator>`, `<.dropdown_submenu_trigger>`.
 
@@ -342,6 +342,17 @@ The menu closes when the user activates an item (checkbox and radio items except
 
 A panel can also hold its own focusable controls through `dropdown_custom/1`: a close button, an input, Reset and Apply buttons. `Tab` from the toggle moves into them in order, `Shift+Tab` from the first one goes back to the toggle, and `Tab` past the last one leaves the dropdown and closes it. Keys pressed on those controls belong to them, so buttons respond to `Space` and `Enter` and inputs take typing. A panel with no such controls closes on `Tab`. If the menu closes while focus is inside it, focus returns to the toggle.
 
+#### Animation
+
+The menu fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.dropdown label="Options" class="duration-0">...</.dropdown>
+<.dropdown label="Options" class="origin-top-left data-closed:scale-90">...</.dropdown>
+```
+
+The last one also grows out of its button. A submenu takes the same classes in its own `class`. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Examples
 
 Row-action menu in a table. The panel flips above its row when there is no room below, so the last rows are never clipped by the page footer:
@@ -568,6 +579,7 @@ Place menu items, checkbox and radio items, headers, separators, and custom cont
 - `label` (`:string`) - Text rendered inside the default toggle button next to the chevron icon. Ignored when the `:toggle` slot is provided, since the slot replaces the default button entirely. Defaults to `"Menu"`.
   Defaults to `"Menu"`.
 - `class` (`:any`) - Additional CSS classes merged into the menu panel. Use this to set the panel width (`w-56`, `w-64`), tighten or loosen padding, or override the maximum height (any `max-h-*`, or `max-h-none` to fill the space on whichever side the menu opens). Does not affect the toggle or the outer container.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `container_class` (`:string`) - Additional CSS classes merged into the outer container element that wraps the toggle and menu panel. Use this when the dropdown needs to participate in a flex or grid row, or to tweak `display` and `position` on the wrapper.
   Defaults to `nil`.
@@ -597,7 +609,7 @@ Place menu items, checkbox and radio items, headers, separators, and custom cont
 - `submenu` - Declares a submenu panel that opens when its matching `dropdown_submenu_trigger/1` is activated. Each `:submenu` is rendered as a sibling of the root menu panel rather than nested inside the trigger, so the panel can extend past the parent's boundaries without being clipped. The slot's `id` must match the `submenu` attribute on its trigger.
   Accepts attributes:
     - `id` (`:string`) (required) - Unique identifier for this submenu panel. Must match the `submenu` attribute of the linked `dropdown_submenu_trigger/1`.
-    - `class` (`:any`) - Additional CSS classes merged into the submenu panel. Useful for setting a panel-specific width.
+    - `class` (`:any`) - Additional CSS classes merged into the submenu panel. Useful for setting a panel-specific width or its own animation, with `duration-*`, `ease-*` and `data-closed:*` classes.
     - `placement` (`:string`) - Placement of this submenu relative to its trigger. Accepts the same values as the root `placement` attribute. Defaults to `"right-start"`.
 
 ##### `<.dropdown_button>`

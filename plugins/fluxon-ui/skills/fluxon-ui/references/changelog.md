@@ -1,6 +1,6 @@
 # Fluxon changelog
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 **Contents**
 
@@ -10,6 +10,31 @@ Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `
 ## Changelog
 
 Source: https://docs.fluxonui.com/changelog.html
+
+#### v3.6.0 (2026-12-24)
+
+##### Added
+
+- **Modal**, **Sheet**, **Popover**, **Tooltip**, **Dropdown**, **Select**, **Autocomplete**, **Tags input**, **Date picker**: You can now change how they open and close with classes. `duration-75` makes one faster, `duration-0` turns the animation off, and `data-closed:` classes change the effect, like `data-closed:translate-y-8` to slide a modal up. Everything looks the same as before until you add one. If you already had a `duration-*` or `ease-*` class on one of these, it did nothing before and now sets its animation. The new Animation guide has examples to copy.
+- **Badge**: `truncate` now works. A label that doesn't fit ends in "…", with a width limit like `max-w-32 truncate` or with `truncate` alone in a flex row. Before, both ends of the text were cut off. Next to an icon, put it on the label: `<span class="truncate">`.
+
+##### Changed
+
+- **Modal**: `placement` can now change after the page loads.
+
+##### Fixed
+
+- **Select**, **Tags input**: Resetting a form now puts these fields back too. Before, the form went back to its old value but the field kept showing the one you had just picked.
+- **Date picker**: Resetting a form with a date and time field no longer counts as a change, so a form that saves on change doesn't save again.
+- **Number input**: Fixed the field ignoring a number sent by the server if you had typed that same number before resetting the form.
+- **Slider**: Resetting a form now moves the slider back. Before, it kept the new value.
+- **Autocomplete**: After a form reset, the list now marks the option the field went back to and shows every option again.
+- **Date picker**, **Calendar**: With `multiple`, a form reset now goes back to the original dates. Before, the form could send the same date twice or lose some of them.
+- **Dropdown**: Fixed menus with a long line, like an e-mail in the header, opening wider than a phone's screen. They now stay 8px inside its edges, like popovers and tooltips. A `max-w-*` class still wins.
+- **Radio**, **Checkbox**: Fixed the description drifting away from its label in a card stretched to match a taller one beside it.
+- **Scroll area**: Fixed choppy scrolling when there's a lot inside, like a list with hundreds of rows. If something inside the scroll area reads one of its `--scroll-area-overflow-*` variables, let it through with `content_class`, like `content_class="[--scroll-area-overflow-y-start:inherit]"`.
+- **Modal**, **Sheet**, **Alert**, **Toast**, **Accordion**, **Date picker**, **Input**, **Select**, **Autocomplete**, **Tags input**: Close buttons, clear buttons and other controls that aren't links now show the arrow cursor, like every other button. Links still show the hand. If you'd rather have the hand on every button, the Button docs have a short CSS rule for it, and it now works on dropdown buttons too.
+- **Modal**, **Sheet**: Screen readers announced every one as just "dialog". You can now give them a name with `aria-labelledby`, pointing at the heading inside, or with `aria-label`.
 
 #### v3.5.1 (2026-12-09)
 

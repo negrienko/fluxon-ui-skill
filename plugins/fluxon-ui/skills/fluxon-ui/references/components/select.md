@@ -1,6 +1,6 @@
 # Fluxon.Components.Select
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.select>`.
 
@@ -438,6 +438,17 @@ The component syncs with LiveView DOM patches automatically. When the server upd
 />
 ```
 
+#### Animation
+
+The list fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.select name="team" options={@teams} class="duration-0" />
+<.select name="team" options={@teams} class="origin-top data-closed:scale-95" />
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Constraining the Field Width
 
 By default, the field fills the width of its container. To narrow only the field while keeping the label, description, and help text at their natural width, apply a width utility to any ancestor that targets `[data-part=field-root]`:
@@ -495,6 +506,7 @@ Form-bound searchable multi-select:
   Defaults to `false`.
 - `class` (`:any`) - Additional CSS classes to apply to the select component. For the custom select, this affects the listbox container. For native selects, it applies to the select element.
   The listbox height is capped at `max-h-72` by default and shrinks further on short viewports. Pass another `max-h-*` to change the cap, or `max-h-none` to let the panel use all the space on whichever side it opens, bounded only by the viewport.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `label` (`:string`) - The primary label for the select. Rendered above the field and associated with the toggle through a `<label>` element so clicking it focuses the select.
   Defaults to `nil`.

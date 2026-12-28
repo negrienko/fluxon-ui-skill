@@ -1,6 +1,6 @@
 # Fluxon.Components.Button
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.button>`, `<.button_group>`.
 
@@ -178,6 +178,29 @@ By default the component renders a `<button>` element. Pass any of `href`, `navi
 ```
 
 When rendered as a link, the component forwards standard anchor attributes (`target`, `download`, `rel`, `hreflang`, `referrerpolicy`) and Phoenix navigation attributes (`navigate`, `patch`, `href`, `replace`, `method`, `csrf_token`). When rendered as a button, it forwards standard button attributes (`type`, `autofocus`, `form`, `formaction`, `formmethod`, `formenctype`, `formnovalidate`, `formtarget`, `name`, `value`).
+
+#### Cursor
+
+A button shows the browser's arrow cursor, and a button rendered as a link shows the hand. The hand tells people the button takes them somewhere, so they can open it in a new tab. The rest of the library follows the same rule: close buttons, tabs, accordions, and menu toggles show the arrow, and links show the hand.
+
+To show the hand on every button instead, add this rule to your `app.css`:
+
+```css
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+```
+
+It covers every button in your app, including the ones inside other Fluxon components. The `select` and `tags_input` fields, checkbox and radio items in a dropdown, and dropdowns with a custom `:toggle` keep the arrow.
+
+For a single button, or a custom `:toggle`, a class is enough:
+
+```heex
+<.button class="cursor-pointer">Save</.button>
+```
 
 #### Disabled State
 

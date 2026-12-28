@@ -1,6 +1,6 @@
 # The Fluxon module
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Server and JS helper functions: open and close overlays, toasts.
 

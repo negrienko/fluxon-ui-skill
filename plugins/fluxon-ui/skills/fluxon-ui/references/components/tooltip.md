@@ -1,6 +1,6 @@
 # Fluxon.Components.Tooltip
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.tooltip>`.
 
@@ -144,6 +144,17 @@ Pass a `class` to override the default background, text color, or width. Use `ar
 </.tooltip>
 ```
 
+#### Animation
+
+The tooltip fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.tooltip value="Copy link" class="duration-0">...</.tooltip>
+<.tooltip value="Copy link" class="data-closed:scale-90">...</.tooltip>
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Examples
 
 Icon buttons with tooltip labels:
@@ -230,6 +241,7 @@ Wraps the trigger element passed via the inner block (or a separately rendered e
 - `value` (`:string`) - Plain text content displayed inside the tooltip. The shortest path for one-line labels. For markup, links, images, or any HTML structure, use the `:content` slot instead. When both are provided, `value` is rendered and `:content` is ignored.
   Defaults to `nil`.
 - `class` (`:any`) - Additional CSS classes merged onto the floating tooltip element. Stacked on top of the base background, padding, and shadow styles, so utilities passed here win. Use this to cap the width with `max-w-*`, swap the background color, or change the text color.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `arrow` (`:boolean`) - Renders a small triangular arrow on the tooltip pointing at the trigger. Set to `false` for a flat label without the pointing tail; useful when the tooltip is offset away from the trigger or styled as a chip rather than a callout.
   Defaults to `true`.

@@ -1,6 +1,6 @@
 # Fluxon.Components.TagsInput
 
-Snapshot of Fluxon v3.5.1. If the project has a different version, the code in `deps/fluxon` is the authority.
+Snapshot of Fluxon v3.6.0. If the project has a different version, the code in `deps/fluxon` is the authority.
 
 Components in this module: `<.tags_input>`.
 
@@ -366,6 +366,17 @@ By default, the field fills the width of its container. To narrow only the field
 
 This pattern works uniformly across all Fluxon input-shaped form components.
 
+#### Animation
+
+The list fades in and out. Change the speed with a `duration-*` class, turn the animation off with `duration-0`, and change the effect with `data-closed:` classes, which set how it looks while closed:
+
+```heex
+<.tags_input name="tags[]" options={@tags} class="duration-0" />
+<.tags_input name="tags[]" options={@tags} class="origin-top data-closed:scale-95" />
+```
+
+The last one also grows as it opens. See the [Animation guide](animation.html) for easing and more effects.
+
 #### Examples
 
 ##### Blog post tagging with creation
@@ -539,6 +550,7 @@ See the module docs for full usage, interaction modes, and keyboard behavior.
 - `field` ([`Phoenix.HTML.FormField`](https://hexdocs.pm/phoenix_html/4.3.0/Phoenix.HTML.FormField.html)) - A [`Phoenix.HTML.FormField`](https://hexdocs.pm/phoenix_html/4.3.0/Phoenix.HTML.FormField.html) struct. When provided, `id`, `name`, `value`, and `errors` are derived automatically. Errors are only surfaced after [`Phoenix.Component.used_input?/1`](https://hexdocs.pm/phoenix_live_view/1.1.29/Phoenix.Component.html#used_input?/1) returns true.
 - `class` (`:any`) - Additional CSS classes applied to the floating listbox container.
   The listbox height is capped at `max-h-72` by default and shrinks further on short viewports. Pass another `max-h-*` to change the cap, or `max-h-none` to let the panel use all the space on whichever side it opens, bounded only by the viewport.
+  `duration-*`, `ease-*` and `data-closed:*` classes set how it opens and closes, see Animation.
   Defaults to `nil`.
 - `label` (`:string`) - Primary label rendered above the field. Bound to the toggle (or to the input in typeable mode) for accessibility. Defaults to `nil`.
 - `sublabel` (`:string`) - Muted text rendered beside the main label. Useful for optional/required hints. Defaults to `nil`.
